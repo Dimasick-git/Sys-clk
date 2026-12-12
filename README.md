@@ -6,11 +6,11 @@
 
 [![Последний релиз](https://img.shields.io/github/v/release/Dimasick-git/Sys-clk?label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7&style=for-the-badge)](https://github.com/Dimasick-git/Sys-clk/releases/latest)
 ![Консоли](https://img.shields.io/badge/Nintendo%20Switch-Erista%20%C2%B7%20Mariko-8B5CF6?style=for-the-badge)
-![Atmosphère](https://img.shields.io/badge/Atmosph%C3%A8re-1.12.0%20%C2%B7%201.11.2-0EA5E9?style=for-the-badge)
+![Atmosphère](https://img.shields.io/badge/Atmosph%C3%A8re-1.11.2%20%C2%B7%201.12.0%20%C2%B7%201.12.1%20%C2%B7%201.12.2%20%C2%B7%201.12.3-0EA5E9?style=for-the-badge)
 ![HOS](https://img.shields.io/badge/HOS-%D0%B4%D0%BE%2023.0.0-22C55E?style=for-the-badge)
 ![Интерфейс](https://img.shields.io/badge/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81-%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-2563EB?style=for-the-badge)
 
-[Скачать `Ryazha-clk.zip`](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) · [Что нового в 3.6.0](RELEASE_NOTES_3.6.0.md) · [Руководство](RYAZHA-CLK-USER-GUIDE.md) · [Все релизы](https://github.com/Dimasick-git/Sys-clk/releases) · [Сообщить о проблеме](https://github.com/Dimasick-git/Sys-clk/issues)
+[Скачать `Ryazha-clk.zip`](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) · [Что нового в 3.7.0](RELEASE_NOTES_3.7.0.md) · [Руководство](RYAZHA-CLK-USER-GUIDE.md) · [Все релизы](https://github.com/Dimasick-git/Sys-clk/releases) · [Сообщить о проблеме](https://github.com/Dimasick-git/Sys-clk/issues)
 
 </div>
 
@@ -23,6 +23,19 @@
 **Один пакет на обе консоли.** Кип сам определяет чип — Erista (V1) или Mariko (V2, Lite, OLED) — и включает свою ветку. Оверлей показывает только то, что на этом чипе работает.
 
 > **Важно.** Разгон, тайминги памяти и напряжения могут привести к нестабильности, порче сохранений и потере данных. Перед экспериментами сделайте резервные копии NAND, PRODINFO, emuMMC и SD-карты. Всё выполняется на ваш риск.
+
+## Новое в 3.7.0
+
+| | Что нового |
+|---|---|
+| **Жидкие частоты** | ЦПУ, ГПУ и ОЗУ переходят к выбранной ступени не скачком, а за 5–7 с: вверх сначала вольтаж, потом частота, вниз наоборот. Ход перехода виден в шапке оверлея. Включено по умолчанию, у каждого домена свой переключатель |
+| **Режим ЦПУ: Авто / Metis / По своей таблице** | в Metis ЦПУ идёт напрямую от PLLX по замеру Metis из hekate, на обеих консолях; плюс «PLLX верх / низ» и «DVCO по Metis» |
+| **ОЗУ: умная сетка** | «Авто» VDD2/VDDQ между двумя ручными ступенями идёт по прямой между ними, ручные рейлы привязаны к частоте ступени, рейлы перетекают под переключение частоты |
+| **Буст HOS** | «Перезаписывать буст HOS» включено по умолчанию: цель из профиля держится и под бустом, частота буста ЦПУ встаёт без перезагрузки |
+| **Сон и сторож** | перед сном ЦПУ уходит на 1020 МГц, как память на 1331.2; после зависания консоль сразу встаёт с прошлыми настройками, без загрузки в стоке |
+| **Пять архивов** | `Ryazha-clk.zip` — под Atmosphère 1.12.3, архивы с версией в имени — под 1.12.2, 1.12.1, 1.12.0 и 1.11.2; ревизия таблицы настроек 36, настройки кипа переносятся сами |
+
+Подробно — в [заметках к 3.7.0](RELEASE_NOTES_3.7.0.md).
 
 ## Новое в 3.6.0
 
@@ -82,8 +95,8 @@
 
 ## Установка
 
-1. Поставьте **Atmosphère 1.12.0** (и hekate 6.5.x, если грузитесь через него) — или оставайтесь на **1.11.2**.
-2. Скачайте архив под свою Atmosphère: [**`Ryazha-clk.zip`**](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) для 1.12.0 или [**`Ryazha-clk-3.6.0-AMS-1.11.2.zip`**](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.6.0/Ryazha-clk-3.6.0-AMS-1.11.2.zip) для 1.11.2. С кипом от другой версии консоль не загрузится.
+1. Поставьте **Atmosphère 1.12.3** (и hekate 6.5.x, если грузитесь через него) — или оставайтесь на **1.12.2**, **1.12.1**, **1.12.0** (Ряженка 8.1.0) или **1.11.2**. Ряженка 8.1.5 — это Atmosphère 1.12.3.
+2. Скачайте архив под свою Atmosphère: [**`Ryazha-clk.zip`**](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) для 1.12.3 или для более старых — [`Ryazha-clk-3.7.0-AMS-1.12.2.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.0/Ryazha-clk-3.7.0-AMS-1.12.2.zip) · [`…-1.12.1.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.0/Ryazha-clk-3.7.0-AMS-1.12.1.zip) · [`…-1.12.0.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.0/Ryazha-clk-3.7.0-AMS-1.12.0.zip) · [`…-1.11.2.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.0/Ryazha-clk-3.7.0-AMS-1.11.2.zip). С кипом от другой версии консоль не загрузится.
 3. Распакуйте **в корень SD-карты** с объединением папок `atmosphere`, `config` и `switch`.
 4. Через **hekate** — добавьте в свою запись загрузки строку:
    ```ini
@@ -101,7 +114,7 @@
 |---|---|
 | `atmosphere/kips/rcu.kip` | загрузочный кип: частоты, DVFS и тайминги при старте |
 | `atmosphere/contents/00FF0000636C6BFF/` | сисмодуль (демон) и его ранний запуск |
-| `atmosphere/exosphere.bin` | монитор безопасности Atmosphère 1.12.0 с правкой доступа к регистрам |
+| `atmosphere/exosphere.bin` | монитор безопасности той же версии Atmosphère, что и архив, с правкой доступа к регистрам |
 | `switch/.overlays/ryazha-clk.ovl` | оверлей |
 | `config/ryazha-clk/` | шаблоны `config.ini` и `timings.ini`, языковые файлы, метка обновления `kip/restore.flag` |
 | `config/ryazhahand/assets/notifications/rcu.rgba` | ресурс уведомлений |
@@ -138,7 +151,8 @@
 | Документ | О чём |
 |---|---|
 | [Руководство пользователя](RYAZHA-CLK-USER-GUIDE.md) | каждый раздел меню для Erista и Mariko, как держится напряжение ЦПУ, справочник таймингов, сон, диагностика по логу |
-| [Заметки к 3.6.0](RELEASE_NOTES_3.6.0.md) | всё новое в этой версии: сторож, зарядка и батарея, VDD2 |
+| [Заметки к 3.7.0](RELEASE_NOTES_3.7.0.md) | всё новое в этой версии: жидкие частоты, режим Metis, умная сетка ОЗУ, буст HOS, сон и сторож, пять архивов |
+| [Заметки к 3.6.0](RELEASE_NOTES_3.6.0.md) | сторож, зарядка и батарея, VDD2 |
 | [Заметки к 3.5.5](RELEASE_NOTES_3.5.5.md) | пресеты кипа, перенос настроек при обновлении, вольтаж ЦПУ сразу |
 | [Заметки к 3.5.1](RELEASE_NOTES_3.5.1.md) | два архива (1.12.0 и 1.11.2), живые ручки пропускной способности, Erista «Авто» |
 | [Заметки к 3.5.0](RELEASE_NOTES_3.5.0.md) | Erista в релизе, DVCO Mariko на лету, Atmosphère 1.12.0 |
