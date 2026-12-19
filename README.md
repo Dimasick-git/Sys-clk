@@ -10,7 +10,7 @@
 ![HOS](https://img.shields.io/badge/HOS-%D0%B4%D0%BE%2023.0.0-22C55E?style=for-the-badge)
 ![Интерфейс](https://img.shields.io/badge/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81-%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-2563EB?style=for-the-badge)
 
-[Скачать `Ryazha-clk.zip`](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) · [Что нового в 3.7.0](RELEASE_NOTES_3.7.0.md) · [Руководство](RYAZHA-CLK-USER-GUIDE.md) · [Все релизы](https://github.com/Dimasick-git/Sys-clk/releases) · [Сообщить о проблеме](https://github.com/Dimasick-git/Sys-clk/issues)
+[Скачать `Ryazha-clk.zip`](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) · [Что нового в 3.7.1](RELEASE_NOTES_3.7.1.md) · [Руководство](RYAZHA-CLK-USER-GUIDE.md) · [Все релизы](https://github.com/Dimasick-git/Sys-clk/releases) · [Сообщить о проблеме](https://github.com/Dimasick-git/Sys-clk/issues)
 
 </div>
 
@@ -23,6 +23,17 @@
 **Один пакет на обе консоли.** Кип сам определяет чип — Erista (V1) или Mariko (V2, Lite, OLED) — и включает свою ветку. Оверлей показывает только то, что на этом чипе работает.
 
 > **Важно.** Разгон, тайминги памяти и напряжения могут привести к нестабильности, порче сохранений и потере данных. Перед экспериментами сделайте резервные копии NAND, PRODINFO, emuMMC и SD-карты. Всё выполняется на ваш риск.
+
+## Новое в 3.7.1
+
+| | Что нового |
+|---|---|
+| **Переход Liquid** | вольтаж и частота идут вместе на каждом наименьшем шаге, а не за 5–7 с; ЦПУ, ГПУ и ОЗУ, начавшие переход вместе, вместе и кончают; ОЗУ проходит по всем таблицам лестницы между |
+| **Шапка оверлея** | пока идёт переход, частота и вольтаж обновляются живьём, раз в 15 мс |
+| **Рейлы безопаснее** | ЦПУ на PLLX (Metis): рейл вниз — не больше одной ступени регулятора за раз, 10 ступеней в секунду, и на свежем входе с DFLL — от рейла, что стоит под контуром; у каждой таблицы ОЗУ свои рейлы |
+| **Metis** | строка по умолчанию — по-прежнему схема Магнума; сверено с 4IFIR: у Марико частоты, рейлы, 65 мВ и поправки совпадают бит в бит |
+
+Подробно — в [заметках к 3.7.1](RELEASE_NOTES_3.7.1.md).
 
 ## Новое в 3.7.0
 
@@ -96,7 +107,7 @@
 ## Установка
 
 1. Поставьте **Atmosphère 1.12.3** (и hekate 6.5.x, если грузитесь через него) — или оставайтесь на **1.12.2**, **1.12.1**, **1.12.0** (Ряженка 8.1.0) или **1.11.2**. Ряженка 8.1.5 — это Atmosphère 1.12.3.
-2. Скачайте архив под свою Atmosphère: [**`Ryazha-clk.zip`**](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) для 1.12.3 или для более старых — [`Ryazha-clk-3.7.0-AMS-1.12.2.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.0/Ryazha-clk-3.7.0-AMS-1.12.2.zip) · [`…-1.12.1.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.0/Ryazha-clk-3.7.0-AMS-1.12.1.zip) · [`…-1.12.0.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.0/Ryazha-clk-3.7.0-AMS-1.12.0.zip) · [`…-1.11.2.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.0/Ryazha-clk-3.7.0-AMS-1.11.2.zip). С кипом от другой версии консоль не загрузится.
+2. Скачайте архив под свою Atmosphère: [**`Ryazha-clk.zip`**](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) для 1.12.3 или для более старых — [`Ryazha-clk-3.7.1-AMS-1.12.2.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.1/Ryazha-clk-3.7.1-AMS-1.12.2.zip) · [`…-1.12.1.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.1/Ryazha-clk-3.7.1-AMS-1.12.1.zip) · [`…-1.12.0.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.1/Ryazha-clk-3.7.1-AMS-1.12.0.zip) · [`…-1.11.2.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.1/Ryazha-clk-3.7.1-AMS-1.11.2.zip). С кипом от другой версии консоль не загрузится.
 3. Распакуйте **в корень SD-карты** с объединением папок `atmosphere`, `config` и `switch`.
 4. Через **hekate** — добавьте в свою запись загрузки строку:
    ```ini
@@ -151,7 +162,8 @@
 | Документ | О чём |
 |---|---|
 | [Руководство пользователя](RYAZHA-CLK-USER-GUIDE.md) | каждый раздел меню для Erista и Mariko, как держится напряжение ЦПУ, справочник таймингов, сон, диагностика по логу |
-| [Заметки к 3.7.0](RELEASE_NOTES_3.7.0.md) | всё новое в этой версии: жидкие частоты, режим Metis, умная сетка ОЗУ, буст HOS, сон и сторож, пять архивов |
+| [Заметки к 3.7.1](RELEASE_NOTES_3.7.1.md) | переход Liquid шаг за шагом, живая шапка оверлея, плавный спуск рейла ЦПУ на PLLX |
+| [Заметки к 3.7.0](RELEASE_NOTES_3.7.0.md) | жидкие частоты, режим Metis, умная сетка ОЗУ, буст HOS, сон и сторож, пять архивов |
 | [Заметки к 3.6.0](RELEASE_NOTES_3.6.0.md) | сторож, зарядка и батарея, VDD2 |
 | [Заметки к 3.5.5](RELEASE_NOTES_3.5.5.md) | пресеты кипа, перенос настроек при обновлении, вольтаж ЦПУ сразу |
 | [Заметки к 3.5.1](RELEASE_NOTES_3.5.1.md) | два архива (1.12.0 и 1.11.2), живые ручки пропускной способности, Erista «Авто» |
