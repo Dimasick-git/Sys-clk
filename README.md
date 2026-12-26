@@ -7,10 +7,10 @@
 [![Последний релиз](https://img.shields.io/github/v/release/Dimasick-git/Sys-clk?label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7&style=for-the-badge)](https://github.com/Dimasick-git/Sys-clk/releases/latest)
 ![Консоли](https://img.shields.io/badge/Nintendo%20Switch-Erista%20%C2%B7%20Mariko-8B5CF6?style=for-the-badge)
 ![Atmosphère](https://img.shields.io/badge/Atmosph%C3%A8re-1.11.2%20%C2%B7%201.12.0%20%C2%B7%201.12.1%20%C2%B7%201.12.2%20%C2%B7%201.12.3-0EA5E9?style=for-the-badge)
-![HOS](https://img.shields.io/badge/HOS-%D0%B4%D0%BE%2023.0.0-22C55E?style=for-the-badge)
+![HOS](https://img.shields.io/badge/HOS-%D0%B4%D0%BE%2023.6.0-22C55E?style=for-the-badge)
 ![Интерфейс](https://img.shields.io/badge/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81-%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-2563EB?style=for-the-badge)
 
-[Скачать `Ryazha-clk.zip`](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) · [Что нового в 3.7.1](RELEASE_NOTES_3.7.1.md) · [Руководство](RYAZHA-CLK-USER-GUIDE.md) · [Все релизы](https://github.com/Dimasick-git/Sys-clk/releases) · [Сообщить о проблеме](https://github.com/Dimasick-git/Sys-clk/issues)
+[Скачать `Ryazha-clk.zip`](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) · [Что нового в 3.7.2](RELEASE_NOTES_3.7.2.md) · [Руководство](RYAZHA-CLK-USER-GUIDE.md) · [Все релизы](https://github.com/Dimasick-git/Sys-clk/releases) · [Сообщить о проблеме](https://github.com/Dimasick-git/Sys-clk/issues)
 
 </div>
 
@@ -23,6 +23,19 @@
 **Один пакет на обе консоли.** Кип сам определяет чип — Erista (V1) или Mariko (V2, Lite, OLED) — и включает свою ветку. Оверлей показывает только то, что на этом чипе работает.
 
 > **Важно.** Разгон, тайминги памяти и напряжения могут привести к нестабильности, порче сохранений и потере данных. Перед экспериментами сделайте резервные копии NAND, PRODINFO, emuMMC и SD-карты. Всё выполняется на ваш риск.
+
+## Новое в 3.7.2
+
+| | Что нового |
+|---|---|
+| **Вольтаж ЦПУ не взлетает** | таблицу вольтажей демон читает один раз, при погашенном выходе контура; раньше при заказанных 620 мВ регулятор мог получить до 1510 |
+| **Автобуст ЦПУ** | 1963.5 МГц на Mariko и 1785 МГц на Erista; раньше Mariko без выбора шла на 2397 МГц и выше |
+| **«DVCO верх: Авто»** | держит выбранную частоту до 2397 МГц: ступень подбирается под ваш чип и вашу таблицу вольтажа |
+| **ГПУ** | в списке частот нет дыр, режим таблицы меняется без перезагрузки, вольтаж после сброса спускается сразу |
+| **Сторож** | живую консоль не перезагружает; упавшая игра настройки не откатывает |
+| **Защита кэша ЦПУ (ECC)** | только Mariko: одиночную ошибку кэша чип исправляет сам. Нужен `exosphere.bin` из архива |
+
+Подробно — в [заметках к 3.7.2](RELEASE_NOTES_3.7.2.md).
 
 ## Новое в 3.7.1
 
@@ -106,8 +119,8 @@
 
 ## Установка
 
-1. Поставьте **Atmosphère 1.12.3** (и hekate 6.5.x, если грузитесь через него) — или оставайтесь на **1.12.2**, **1.12.1**, **1.12.0** (Ряженка 8.1.0) или **1.11.2**. Ряженка 8.1.5 — это Atmosphère 1.12.3.
-2. Скачайте архив под свою Atmosphère: [**`Ryazha-clk.zip`**](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) для 1.12.3 или для более старых — [`Ryazha-clk-3.7.1-AMS-1.12.2.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.1/Ryazha-clk-3.7.1-AMS-1.12.2.zip) · [`…-1.12.1.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.1/Ryazha-clk-3.7.1-AMS-1.12.1.zip) · [`…-1.12.0.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.1/Ryazha-clk-3.7.1-AMS-1.12.0.zip) · [`…-1.11.2.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.1/Ryazha-clk-3.7.1-AMS-1.11.2.zip). С кипом от другой версии консоль не загрузится.
+1. Поставьте **Atmosphère 1.12.3** (и hekate 6.5.x, если грузитесь через него) — или оставайтесь на **1.12.2**, **1.12.1**, **1.12.0** (Ряженка 8.1.0) или **1.11.2**. Ряженка 8.1.5 и 8.1.6 — это Atmosphère 1.12.3.
+2. Скачайте архив под свою Atmosphère: [**`Ryazha-clk.zip`**](https://github.com/Dimasick-git/Sys-clk/releases/latest/download/Ryazha-clk.zip) для 1.12.3 или для более старых — [`Ryazha-clk-3.7.2-AMS-1.12.2.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.2/Ryazha-clk-3.7.2-AMS-1.12.2.zip) · [`…-1.12.1.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.2/Ryazha-clk-3.7.2-AMS-1.12.1.zip) · [`…-1.12.0.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.2/Ryazha-clk-3.7.2-AMS-1.12.0.zip) · [`…-1.11.2.zip`](https://github.com/Dimasick-git/Sys-clk/releases/download/v3.7.2/Ryazha-clk-3.7.2-AMS-1.11.2.zip). С кипом от другой версии консоль не загрузится.
 3. Распакуйте **в корень SD-карты** с объединением папок `atmosphere`, `config` и `switch`.
 4. Через **hekate** — добавьте в свою запись загрузки строку:
    ```ini
@@ -125,7 +138,7 @@
 |---|---|
 | `atmosphere/kips/rcu.kip` | загрузочный кип: частоты, DVFS и тайминги при старте |
 | `atmosphere/contents/00FF0000636C6BFF/` | сисмодуль (демон) и его ранний запуск |
-| `atmosphere/exosphere.bin` | монитор безопасности той же версии Atmosphère, что и архив, с правкой доступа к регистрам |
+| `atmosphere/exosphere.bin` | монитор безопасности той же версии Atmosphère, что и архив, с правкой доступа к регистрам и защитой кэша ЦПУ (ECC) на Mariko |
 | `switch/.overlays/ryazha-clk.ovl` | оверлей |
 | `config/ryazha-clk/` | шаблоны `config.ini` и `timings.ini`, языковые файлы, метка обновления `kip/restore.flag` |
 | `config/ryazhahand/assets/notifications/rcu.rgba` | ресурс уведомлений |
@@ -149,7 +162,7 @@
 | Симптом | Что проверить |
 |---|---|
 | Консоль не загружается | Уберите `atmosphere/kips/rcu.kip` — поднимется на стоковых частотах. `timings.ini` окирпичить не может |
-| Не грузится после обновления HOS | Уберите `rcu.kip` и напишите в Issues: на 23.0.0 патчи `pcv` ещё не проверялись на железе |
+| Не грузится после обновления HOS | Уберите `rcu.kip` и напишите в Issues. 3.7.2 проверена на HOS 23.6.0 под Atmosphère 1.12.3 |
 | Оверлей не открывается | Полностью перезагрузите консоль, проверьте, что архив распакован в корень карты |
 | Частота в шапке расходится с выбранной | Так и должно быть при ручном вольтаже: частоту даёт генератор — [раздел 7 руководства](RYAZHA-CLK-USER-GUIDE.md#7-как-держится-напряжение-цпу) |
 | Ряженка-Авто ничего не меняет | Нужен SaltyNX и валидный FPS в шапке |
@@ -162,6 +175,7 @@
 | Документ | О чём |
 |---|---|
 | [Руководство пользователя](RYAZHA-CLK-USER-GUIDE.md) | каждый раздел меню для Erista и Mariko, как держится напряжение ЦПУ, справочник таймингов, сон, диагностика по логу |
+| [Заметки к 3.7.2](RELEASE_NOTES_3.7.2.md) | вылеты и перезагрузки, вольтаж ЦПУ, «DVCO верх: Авто», частоты ГПУ без дыр, сторож, защита кэша |
 | [Заметки к 3.7.1](RELEASE_NOTES_3.7.1.md) | переход Liquid шаг за шагом, живая шапка оверлея, плавный спуск рейла ЦПУ на PLLX |
 | [Заметки к 3.7.0](RELEASE_NOTES_3.7.0.md) | жидкие частоты, режим Metis, умная сетка ОЗУ, буст HOS, сон и сторож, пять архивов |
 | [Заметки к 3.6.0](RELEASE_NOTES_3.6.0.md) | сторож, зарядка и батарея, VDD2 |
